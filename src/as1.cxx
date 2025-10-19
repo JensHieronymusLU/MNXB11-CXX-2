@@ -12,4 +12,20 @@ namespace homework
         return;
     }
 
+    int ClassImp(UniqueData);
+
+    UniqueData::UniqueData(int value)
+    {
+        data_ = std::make_unique<int>(value);
+    };
+
+    void UniqueData::set(int value)
+    {
+        data_ = std::make_unique<int>(value);
+    }
+
+    int UniqueData::get() const
+    {
+        return *data_;
+    }
 }; // namespace homework
