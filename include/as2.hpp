@@ -4,6 +4,7 @@
 #include <iostream>
 #include <random>
 #include <memory>
+#include <cmath>
 
 namespace homework
 {
@@ -70,6 +71,10 @@ namespace homework
     {
       return std::make_unique<Knight>(*this); // I asked chatGPT only how to have a method refer to the object itself
     };
+    std::string &special()
+    {
+      return weapon;
+    };
 
   private:
     std::string weapon;
@@ -102,6 +107,10 @@ namespace homework
     {
       return std::make_unique<Sorcerer>(*this);
     };
+    std::string &special()
+    {
+      return ability;
+    };
 
   private:
     std::string ability;
@@ -115,5 +124,58 @@ namespace homework
   // - randomly select one of the two entities as the winner (use the random number generator above)
   // - print to std::cout "<name> wins the duel!\n"
   // - return a std::unique_ptr<Entity> to the winner (use clone() to copy the object)
+  template <typename T1, typename T2>
+  class Duel
+  {
+  public:
+    Duel(T1 a, T2 b)
+    {
+      combatant_a = a;
+      combatant_b = b;
+    }
+    // I wanted to have some fun with this
+    auto fight()
+    {
+      int count{0};
+      int power_a{combatant_a.special().length()};
+      int power_b{combatant_b.special().length()};
+      double ratio = static_cast<double>(power_a) / (power_a + power_b);
 
+      double r;
+      while (std::abs(count) < 5)
+      {
+        r = dist(gen);
+        if (r < ratio)
+        {
+          count++;
+          combatant_a.attack();
+        }
+        else if (r > ratio)
+        {
+          count--;
+          combatant_b.attack();
+        }
+        else
+        {
+          combatant_a.attack();
+          combatant_b.attack();
+        }
+        if (count == 0)
+        {
+          std::cout << "Our Combatants seem quite evenly matched!" << std::endl;
+        }
+      }
+      if (count > 0)
+      {
+        std::cout << combatant_a.getName() << " wins the duel!" << std::endl;
+        return combatant_a.clone();
+      }
+      std::cout << combatant_b.getName() << " wins the duel!" << std::endl;
+      return combatant_b.clone();
+    }
+
+  private:
+    T1 combatant_a;
+    T2 combatant_b;
+  };
 } // namespace homework
