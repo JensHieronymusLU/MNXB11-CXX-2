@@ -88,6 +88,51 @@ int main(void)
               << "-------------------------------------------------" << std::endl
               << std::endl;
     //-----------------------------------------------------------------------------
-    // 5a9ba8c
+    // Testing Sorcerer
+    Sorcerer sorc{"James"};
+    sorc.setAbility("Ray of Frost");
+    std::cout << "Following should be:" << std::endl
+              << "James casts a Ray of Frost" << std::endl;
+    sorc.attack();
+    //-----------------------------------------------------------------------------
+    std::cout << std::endl
+              << "-------------------------------------------------" << std::endl
+              << std::endl;
+    //-----------------------------------------------------------------------------
+
+    std::unique_ptr<Entity> clone2 = sorc.clone();
+
+    std::cout << "Following should be:\n"
+              << "James casts a Ray of Frost\n";
+    clone2->attack();
+
+    auto *kclone2 = dynamic_cast<Sorcerer *>(clone2.get());
+    if (kclone2)
+    {
+        kclone2->setAbility("Acid Splash");
+    }
+
+    std::cout << "Following should be:\n"
+              << "James casts a Ray of Frost\n";
+    sorc.attack();
+
+    std::cout << "Following should be:\n"
+              << "James casts a Acid Splash\n";
+    clone2->attack();
+
+    sorc.setAbility("Telekinetic Projectile");
+
+    std::cout << "Following should be:\n"
+              << "James casts a Telekinetic Projectile\n";
+    sorc.attack();
+
+    std::cout << "Following should be:\n"
+              << "James casts a Acid Splash\n";
+    clone2->attack();
+    //-----------------------------------------------------------------------------
+    std::cout << std::endl
+              << "-------------------------------------------------" << std::endl
+              << std::endl;
+    //-----------------------------------------------------------------------------
     return 0;
 }

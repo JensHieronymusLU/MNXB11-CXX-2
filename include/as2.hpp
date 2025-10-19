@@ -78,7 +78,34 @@ namespace homework
   // Derived class Sorcerer
   // TO DO: implement attack() and clone() and setAbility()
   // Same as the Knight class
+  class Sorcerer : public Entity
+  {
+  public:
+    // Constructors
+    explicit Sorcerer() : Entity("Unnamed Sorcerer") {
+                          };
+    explicit Sorcerer(const std::string Name) : Entity(Name) {
+                                                };
 
+    // Combat
+    void attack() const override
+    {
+      std::cout << name << " casts a " << ability << std::endl;
+    };
+    void setAbility(std::string_view arm)
+    {
+      ability = arm;
+    };
+
+    // Utility
+    std::unique_ptr<Entity> clone() const override
+    {
+      return std::make_unique<Sorcerer>(*this);
+    };
+
+  private:
+    std::string ability;
+  };
   // as 2.3 (This is a stretch goal, hand it in, and if it does not work, you can still pass the assignment)
   // Duel class template
   // TO DO: create a struct/class called Duel that is templated by two types (T1 and T2)
