@@ -5,11 +5,12 @@
 #include <random>
 #include <memory>
 
-namespace homework {
+namespace homework
+{
 
   // Random number generator setup
   inline std::random_device rd;
-  inline std::mt19937 gen(rd()); 
+  inline std::mt19937 gen(rd());
   inline std::uniform_real_distribution<double> dist(0.0, 1.0);
   // to generate a random number between 0 and 1, use auto random_number = dist(gen);
 
@@ -18,27 +19,39 @@ namespace homework {
   // Has a pure virtual method attack()
   // Has a pure virtual method clone() to support polymorphic copying
   // TO DO: Nothing, everything is implemented for you
-  struct Entity {
-      explicit Entity(const std::string name) : name{std::move(name)} {}
-      virtual ~Entity() = default;
-      virtual void attack() const = 0;
-      std::string getName() const {
-        return name;
-      }
+  struct Entity
+  {
+    explicit Entity(const std::string name) : name{std::move(name)} {}
+    virtual ~Entity() = default;
+    virtual void attack() const = 0;
+    std::string getName() const
+    {
+      return name;
+    }
 
-      virtual std::unique_ptr<Entity> clone() const = 0;
-    protected:
-      std::string name;
+    virtual std::unique_ptr<Entity> clone() const = 0;
+
+  protected:
+    std::string name;
   };
-  
+
   // as 2.1
   // Derived class Knight
   // TO DO: implement attack() and clone() and setWeapon()
   // Should have a private member variable for weapon (std::string)
   // Note: use std::make_unique in clone() and the this pointer to copy the object using chatGPT is okay for this purpose
   // The attack should use std::cout to print something like "<name> swings a <weapon>\n"
-  // The setWeapon() method should set the weapon variable (the private member variable) 
-
+  // The setWeapon() method should set the weapon variable (the private member variable)
+  class Knight : public Entity
+  {
+  public:
+    explicit Knight() : Entity("Unnamed Knight") { weapon = std::make_unique<std::string>("fist"); }
+    explicit Knight(const std::string Name) : Entity("Name") { weapon = std::make_unique<std::string>("fist"); }
+    void attack() const override{
+      std::cout << name << " swings a " << *weapon << std::endl;
+    }
+   private : std::unique_ptr<std::string> weapon;
+  }
   // as 2.2
   // Derived class Sorcerer
   // TO DO: implement attack() and clone() and setAbility()
@@ -55,4 +68,3 @@ namespace homework {
   // - return a std::unique_ptr<Entity> to the winner (use clone() to copy the object)
 
 } // namespace homework
-
