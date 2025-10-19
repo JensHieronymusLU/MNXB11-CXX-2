@@ -1,4 +1,4 @@
-/** Use this main to test exercises. See the example with 'as1.0' below. 
+/** Use this main to test exercises. See the example with 'as1.0' below.
  *  You can add all the exercise tests inside the same main.
  *  Don't forget to add includes properly.
  * */
@@ -8,7 +8,16 @@
 
 using namespace homework;
 
-int main() { 
-  
-}
+int main(void)
+{
+    int i = 1, j = 2, k = 3;
 
+    int *a = &i;
+    int *b = &j;
+    int *c = &k;
+
+    std::cout << "a = " << *a << ", b = " << *b << " c = " << *c << std::endl;
+    swap_ptr(&i, &j, &k);
+    std::cout << "a = " << *a << ", b = " << *b << " c = " << *c << std::endl;
+    return 0;
+}
