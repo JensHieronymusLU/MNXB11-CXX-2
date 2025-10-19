@@ -45,13 +45,35 @@ namespace homework
   class Knight : public Entity
   {
   public:
-    explicit Knight() : Entity("Unnamed Knight") { weapon = std::make_unique<std::string>("fist"); }
-    explicit Knight(const std::string Name) : Entity("Name") { weapon = std::make_unique<std::string>("fist"); }
-    void attack() const override{
-      std::cout << name << " swings a " << *weapon << std::endl;
-    }
-   private : std::unique_ptr<std::string> weapon;
-  }
+    // Constructors
+    explicit Knight() : Entity("Unnamed Knight")
+    {
+      weapon = "fist";
+    };
+    explicit Knight(const std::string Name) : Entity(Name)
+    {
+      weapon = "fist";
+    };
+
+    // Combat
+    void attack() const override
+    {
+      std::cout << name << " swings a " << weapon << std::endl;
+    };
+    void setWeapon(std::string_view arm)
+    { // used chatGPT for the stringview since I wanted this to be efficient
+      weapon = arm;
+    };
+
+    // Utility
+    std::unique_ptr<Entity> clone() const override
+    {
+      return std::make_unique<Knight>(*this); // I asked chatGPT only how to have a method refer to the object itself
+    };
+
+  private:
+    std::string weapon;
+  };
   // as 2.2
   // Derived class Sorcerer
   // TO DO: implement attack() and clone() and setAbility()

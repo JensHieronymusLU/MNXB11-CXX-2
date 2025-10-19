@@ -4,12 +4,17 @@
  * */
 
 #include "as1.hpp"
+#include "as2.hpp"
 #include <iostream>
 
 using namespace homework;
 
 int main(void)
 {
+    //-----------------------------------------------------------------------------
+    std::cout << "-------------------------------------------------" << std::endl
+              << std::endl;
+    //-----------------------------------------------------------------------------
     int i = 1, j = 2, k = 3;
 
     int *a = &i;
@@ -34,6 +39,55 @@ int main(void)
     std::cout << "-------------------------------------------------" << std::endl
               << std::endl;
     //-----------------------------------------------------------------------------
+    // Testing Knight
+    Knight knight{"Jimmy"};
+    knight.setWeapon("warhammer");
+    std::cout << "Following should be:" << std::endl
+              << "Jimmy swings a warhammer" << std::endl;
+    knight.attack();
+    //-----------------------------------------------------------------------------
+    std::cout << std::endl
+              << "-------------------------------------------------" << std::endl
+              << std::endl;
+    //-----------------------------------------------------------------------------
+    // Following is chatGPT code to test the Knight.clone() method.
+    // Clone the knight
+    std::unique_ptr<Entity> clone = knight.clone();
 
+    std::cout << "Following should be:\n"
+              << "Jimmy swings a warhammer\n";
+    clone->attack();
+
+    // Change the clone’s weapon
+    auto *kclone = dynamic_cast<Knight *>(clone.get());
+    if (kclone)
+    {
+        kclone->setWeapon("longsword");
+    }
+
+    std::cout << "Following should be:\n"
+              << "Jimmy swings a warhammer\n";
+    knight.attack();
+
+    std::cout << "Following should be:\n"
+              << "Jimmy swings a longsword\n";
+    clone->attack();
+
+    // Change the original’s weapon
+    knight.setWeapon("mace");
+
+    std::cout << "Following should be:\n"
+              << "Jimmy swings a mace\n";
+    knight.attack();
+
+    std::cout << "Following should be:\n"
+              << "Jimmy swings a longsword\n";
+    clone->attack();
+    //-----------------------------------------------------------------------------
+    std::cout << std::endl
+              << "-------------------------------------------------" << std::endl
+              << std::endl;
+    //-----------------------------------------------------------------------------
+    // 5a9ba8c
     return 0;
 }
