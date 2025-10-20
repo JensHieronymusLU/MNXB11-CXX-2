@@ -128,10 +128,10 @@ namespace homework
   class Duel
   {
   public:
-    Duel(T1 a, T2 b)
+    Duel(T1 *a, T2 *b)
     {
-      combatant_a = a;
-      combatant_b = b;
+      combatant_a = *a;
+      combatant_b = *b;
     }
     // I wanted to have some fun with this
     auto fight()
