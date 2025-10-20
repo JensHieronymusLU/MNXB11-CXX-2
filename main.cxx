@@ -136,7 +136,7 @@ int main(void)
     //-----------------------------------------------------------------------------
     sorc.setAbility("fireball");
     knight.setWeapon("longsword");
-    Duel<Sorcerer, Knight> d{sorc, knight};
+    Duel<Sorcerer, Knight> d{&sorc, &knight};
     auto t = d.fight();
     //-----------------------------------------------------------------------------
     std::cout << std::endl
